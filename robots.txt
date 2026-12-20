@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://intercars-koesching.de/sitemap.xml
