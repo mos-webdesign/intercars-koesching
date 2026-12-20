@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intercars – Kfz-Werkstatt & Autohandel in Kösching</title>
-<meta name="description" content="Intercars in Kösching-Interpark: Service, Wartung, TÜV/HU, digitales Serviceheft und Reparatur – spezialisiert auf deutsche Marken, Fehlerdiagnose, Achsvermessung, Klimaservice, Autoglas, Reifen & Felgen, auch für Transporter, Wohnmobile und Nutzfahrzeuge, sowie An- und Verkauf von Fahrzeugen.">
+<meta name="description" content="Intercars in Kösching-Interpark: Service, Wartung, TÜV/HU, digitales Serviceheft und Reparatur – spezialisiert auf deutsche Marken, Fehlerdiagnose, Achsvermessung, Klimaservice, Autoglas, Reifen & Felgen, auch für lange Transporter, Wohnmobile und Nutzfahrzeuge bis 3,5 Tonnen, sowie An- und Verkauf von Fahrzeugen.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="canonical" href="https://intercars-koesching.de/">
 <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://intercars-koesching.de/assets/aussen-1600.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/BigShouldersDisplay-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261217">
+<link rel="stylesheet" href="css/site.css?v=20261220c">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -362,6 +362,31 @@
   .chips input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px}
   .form-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);flex-wrap:wrap}
   .form-foot small{color:var(--muted);font-size:13px;max-width:300px}
+  .upload-hint{font-size:13px;color:var(--muted);margin-bottom:var(--s3)}
+  .upload-hint strong{color:var(--text);font-weight:600}
+  form .form-foot{flex-direction:column-reverse;align-items:stretch}
+  .form-foot small{max-width:none}
+  .form-btns{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+  .form-btns .btn{justify-content:center;padding-left:12px;padding-right:12px;white-space:nowrap}
+  @media(max-width:1300px){.form-btns{grid-template-columns:1fr}}
+  @media(max-width:360px){.form-btns .btn{font-size:14px;padding-left:8px;padding-right:8px}}
+  .chips label:last-of-type{grid-column:1/-1}
+  .wa-link{display:inline-flex;align-items:center;gap:10px;margin-top:var(--s2);font-weight:600;color:var(--text)}
+  .wa-link .ico{color:#25d366}
+  .wa-link span{border-bottom:1px solid var(--line);transition:border-color var(--t) var(--ease)}
+  .wa-link:hover span{border-color:var(--accent)}
+  /* Digitales Serviceheft */
+  .dsh{display:grid;grid-template-columns:1fr 1.4fr;gap:var(--s4) var(--s6);align-items:center;border:1px solid var(--line);border-left:3px solid var(--accent);padding:var(--s5) var(--s4);margin-top:var(--s6);scroll-margin-top:100px}
+  .dsh h3{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,4.5vw,64px);line-height:.95;text-transform:uppercase;margin-top:var(--s2)}
+  .dsh h3 em{font-style:normal;color:var(--accent);display:block}
+  .dsh p{color:var(--muted);max-width:600px}
+  .dsh-brands{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:var(--s3) 0;padding:0}
+  .dsh-brands li{border:1px solid var(--line);border-radius:var(--r);padding:8px 14px;font-weight:600;font-size:15px}
+  @media(max-width:980px){.dsh{grid-template-columns:1fr}}
+  @media(max-width:560px){.dsh{padding:var(--s4) var(--s3)}}
+  /* 3,5 t */
+  .vt-ton{font-family:var(--f-display);font-weight:800;font-size:clamp(44px,4.5vw,64px);line-height:.9;text-transform:uppercase;color:var(--text)}
+  .vt-ton em{font-style:normal;color:var(--accent)}
   @media(max-width:980px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
   @media(max-width:560px){.row{grid-template-columns:1fr}form{padding:var(--s4) var(--s3)}}
   /* ================= BEWERTUNGEN ================= */
@@ -401,6 +426,7 @@
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></symbol>
   <!-- Flaggen (3:2) -->
   <symbol id="f-de" viewBox="0 0 30 20" preserveAspectRatio="none"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#DD0000" d="M0 7h30v6H0z"/><path fill="#FFCE00" d="M0 13h30v7H0z"/></symbol>
   <symbol id="f-tr" viewBox="0 0 30 20"><path fill="#E30A17" d="M0 0h30v20H0z"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.3" cy="10" r="4" fill="#E30A17"/><polygon fill="#fff" points="14.60,10.00 16.35,9.38 16.40,7.53 17.52,9.00 19.30,8.47 18.25,10.00 19.30,11.53 17.52,11.00 16.40,12.47 16.35,10.62"/></symbol>
@@ -424,6 +450,7 @@
     </nav>
     <div class="header-cta">
       <a class="btn btn-primary" href="tel:+4984569672168"><svg class="ico"><use href="#i-phone"/></svg><span>08456 9672168</span></a>
+      <a class="btn btn-wa" href="https://wa.me/4917663725510" target="_blank" rel="noopener" title="WhatsApp: +49 176 63725510" aria-label="WhatsApp: +49 176 63725510"><svg class="ico"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
     </div>
     <button class="burger" aria-label="Menü öffnen" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
   </div>
@@ -460,7 +487,7 @@
         </div>
         <div class="finder-quick"><span>Häufig gesucht:</span><button type="button">Reifenwechsel</button><button type="button">Inspektion</button><button type="button">Scheibe</button><button type="button">TÜV</button><button type="button">Klimaanlage</button></div>
       </div>
-      <p class="lead" style="margin-top:var(--s4)">Service, Wartung und Reparatur für Fahrzeuge aller Marken – auch Transporter, Wohnmobile und Nutzfahrzeuge. Reifen &amp; Felgen, Fehlerdiagnose, Achsvermessung, Autoglas und Klimaservice. Dazu An- und Verkauf von Fahrzeugen.</p>
+      <p class="lead" style="margin-top:var(--s4)">Service, Wartung und Reparatur für Fahrzeuge aller Marken – auch lange Transporter, Wohnmobile und Nutzfahrzeuge bis 3,5&nbsp;Tonnen. Reifen &amp; Felgen, Fehlerdiagnose, Achsvermessung, Autoglas und Klimaservice. Dazu An- und Verkauf von Fahrzeugen.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#termin">Termin anfragen <svg class="ico arrow"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-ghost" href="#leistungen">Leistungen ansehen</a>
@@ -505,10 +532,11 @@
         <span class="phone"><svg class="ico"><use href="#i-phone"/></svg>08456 9672168</span>
         <small>Mo–Fr 9–18 Uhr · Sa 9–14 Uhr</small>
       </a>
+      <a class="wa-link" href="https://wa.me/4917663725510" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg><span>Auch per WhatsApp: +49 176 63725510</span></a>
     </div>
       <form class="reveal" id="anfrage" novalidate>
         <h3>Ihre Anfrage</h3>
-        <p>Sie erreichen uns nicht? Dann schreiben Sie uns hier – das Formular öffnet Ihr E-Mail-Programm mit einer fertigen Nachricht, und wir rufen Sie zurück.</p>
+        <p>Sie erreichen uns nicht? Dann schreiben Sie uns hier – per E-Mail oder mit Fotos per WhatsApp. Ihre Nachricht ist dann schon fertig ausgefüllt, Sie müssen sie nur noch abschicken.</p>
         <div class="field">
           <label>Worum geht es?</label>
           <div class="chips" role="radiogroup">
@@ -519,6 +547,7 @@
             <input type="radio" name="topic" id="t4" value="Reifen & Felgen"><label for="t4">Reifen & Felgen</label>
             <input type="radio" name="topic" id="t5" value="Fahrzeugkauf"><label for="t5">Fahrzeugkauf</label>
             <input type="radio" name="topic" id="t6" value="Fahrzeugverkauf"><label for="t6">Fahrzeugverkauf</label>
+            <input type="radio" name="topic" id="t9" value="Wohnmobil / Nutzfahrzeug"><label for="t9">Wohnmobil / Nutzfahrzeug</label>
             <input type="radio" name="topic" id="t7" value="Sonstiges"><label for="t7">Sonstiges</label>
           </div>
         </div>
@@ -528,9 +557,13 @@
         </div>
         <div class="field"><label for="car">Fahrzeug (Marke, Modell, Baujahr)</label><input id="car" name="car" placeholder="z. B. VW Golf, 2017"></div>
         <div class="field"><label for="msg">Nachricht</label><textarea id="msg" name="msg" placeholder="Was dürfen wir für Sie tun? Wunschtermin?"></textarea></div>
+        <p class="upload-hint"><strong>Fotos vom Fahrzeugschein oder vom Schaden?</strong> Tippen Sie auf „Mit Fotos per WhatsApp“ und hängen Sie die Bilder dort im Chat an.</p>
         <div class="form-foot">
-          <small>Ihre Angaben werden nur zur Bearbeitung Ihrer Anfrage verwendet.</small>
-          <button class="btn btn-primary" type="submit">Anfrage senden <svg class="ico arrow"><use href="#i-arrow"/></svg></button>
+          <small>Ihre Angaben werden nur zur Bearbeitung Ihrer Anfrage verwendet. Mehr in der <a href="datenschutz.html" style="text-decoration:underline">Datenschutzerklärung</a>.</small>
+          <div class="form-btns">
+            <button class="btn btn-primary" type="submit" value="mail"><svg class="ico"><use href="#i-mail"/></svg>Anfrage per E-Mail</button>
+            <button class="btn btn-wa" type="submit" value="wa"><svg class="ico"><use href="#i-chat"/></svg>Mit Fotos per WhatsApp</button>
+          </div>
         </div>
       </form>
   </div>
@@ -567,7 +600,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="label accent">03 — Werkstatt</span><h2 class="display">Leistungen</h2></div>
-      <p>Wir arbeiten an Fahrzeugen aller Marken – vom Kleinwagen über lange Transporter bis zum Wohnmobil. Sprechen Sie uns einfach an.</p>
+      <p>Wir arbeiten an Fahrzeugen aller Marken bis 3,5&nbsp;Tonnen – vom Kleinwagen über lange Transporter und Nutzfahrzeuge bis zum Wohnmobil. Sprechen Sie uns einfach an.</p>
     </div>
     <div class="services">
       <a class="svc hov reveal" href="#termin" data-service="Service & Wartung"><span class="n">/01</span><h3>Service & Wartung</h3><p>Wartung nach Herstellervorgaben – mit Eintrag ins digitale Serviceheft für Audi, VW, Seat, Skoda, BMW, Mercedes-Benz und Ford.</p><svg class="ico hov-ico"><use href="#i-arrow"/></svg></a>
@@ -579,11 +612,19 @@
       <a class="svc hov reveal" href="#termin" data-service="Klimaservice"><span class="n">/07</span><h3>Klimaservice</h3><p>Wartung und Befüllung Ihrer Klimaanlage – für klare Luft im Sommer.</p><svg class="ico hov-ico"><use href="#i-arrow"/></svg></a>
       <a class="svc hov reveal" href="#autohandel"><span class="n">/08</span><h3>An- & Verkauf</h3><p>Wir kaufen und verkaufen Fahrzeuge – fragen Sie nach dem aktuellen Bestand.</p><svg class="ico hov-ico"><use href="#i-arrow"/></svg></a>
     </div>
+    <div class="dsh reveal" id="serviceheft">
+      <div><span class="label accent">Digital eingetragen</span><h3>Digitales <em>Serviceheft</em></h3></div>
+      <div>
+        <p>Nach der Wartung tragen wir den Service direkt ins digitale Serviceheft Ihres Fahrzeugs ein – so ist Ihr Service jederzeit nachweisbar. Insbesondere für:</p>
+        <ul class="dsh-brands"><li>Audi</li><li>VW</li><li>Seat</li><li>Skoda</li><li>BMW</li><li>Mercedes-Benz</li><li>Ford</li></ul>
+        <a class="btn btn-ghost" href="#termin" data-service="Service & Wartung">Service anfragen <svg class="ico arrow"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
     <div class="vtypes reveal">
-      <div class="vt-head"><span class="label accent">Auch für große Fahrzeuge</span><p>Kein Platzproblem – bei uns kommen auch große Fahrzeuge auf die Bühne.</p></div>
+      <div class="vt-head"><span class="label accent">Auch für große Fahrzeuge</span><strong class="vt-ton">Bis <em>3,5&nbsp;t</em></strong><p>Kein Platzproblem – bei uns kommen auch Wohnmobile, Nutzfahrzeuge und lange Transporter bis 3,5&nbsp;Tonnen auf die Bühne.</p></div>
       <a class="vt hov" href="#termin" data-service="Wohnmobile & Nutzfahrzeuge"><span class="n">A</span><strong>Wohnmobile</strong><span>Service, Reparatur und Reifen für Ihr Reisemobil</span></a>
       <a class="vt hov" href="#termin" data-service="Wohnmobile & Nutzfahrzeuge"><span class="n">B</span><strong>Nutzfahrzeuge</strong><span>Für Handwerk und Gewerbe – damit Ihr Betrieb rollt</span></a>
-      <a class="vt hov" href="#termin" data-service="Wohnmobile & Nutzfahrzeuge"><span class="n">C</span><strong>Transporter</strong><span>Auch mit langem Radstand, z.&nbsp;B. Sprinter oder Crafter</span></a>
+      <a class="vt hov" href="#termin" data-service="Wohnmobile & Nutzfahrzeuge"><span class="n">C</span><strong>Lange Transporter</strong><span>Auch mit langem Radstand, z.&nbsp;B. Sprinter oder Crafter</span></a>
     </div>
     <div class="more">
       <div class="reveal">
@@ -593,7 +634,7 @@
       </div>
       <ul class="more-list reveal">
         <li class="hov"><a href="#termin" data-service="TÜV / Hauptuntersuchung"><span class="n">01</span>TÜV / HU<svg class="ico hov-ico"><use href="#i-arrow"/></svg></a></li>
-        <li class="hov"><a href="#termin" data-service="Service & Wartung"><span class="n">02</span>Digitales Serviceheft<svg class="ico hov-ico"><use href="#i-arrow"/></svg></a></li>
+        <li class="hov"><a href="#serviceheft"><span class="n">02</span>Digitales Serviceheft<svg class="ico hov-ico"><use href="#i-arrow"/></svg></a></li>
         <li class="hov"><a href="#termin" data-service="Abgasanlage"><span class="n">03</span>Abgasanlage<svg class="ico hov-ico"><use href="#i-arrow"/></svg></a></li>
         <li class="hov"><a href="#termin" data-service="Anhängevorrichtung"><span class="n">04</span>Anhänger<svg class="ico hov-ico"><use href="#i-arrow"/></svg></a></li>
         <li class="hov"><a href="#termin" data-service="Anhängevorrichtung"><span class="n">05</span>Anhängevorrichtung<svg class="ico hov-ico"><use href="#i-arrow"/></svg></a></li>
@@ -729,6 +770,7 @@
         <div class="c-list">
           <div class="c-item"><svg class="ico"><use href="#i-pin"/></svg><div><span class="label">Adresse</span><strong>Zeppelinstraße 2<br>85092 Kösching (Interpark)</strong></div></div>
           <div class="c-item"><svg class="ico"><use href="#i-phone"/></svg><div><span class="label">Telefon</span><strong><a class="u-link" style="color:var(--text);font-size:19px;padding:0" href="tel:+4984569672168">+49 8456 9672168</a></strong></div></div>
+          <div class="c-item"><svg class="ico"><use href="#i-chat"/></svg><div><span class="label">WhatsApp</span><strong><a class="u-link" style="color:var(--text);font-size:19px;padding:0" href="https://wa.me/4917663725510" target="_blank" rel="noopener">+49 176 63725510</a></strong></div></div>
           <div class="c-item"><svg class="ico"><use href="#i-mail"/></svg><div><span class="label">E-Mail</span><strong><a class="u-link" style="color:var(--text);font-size:19px;padding:0" href="mailto:intercars@gmx.net">intercars@gmx.net</a></strong></div></div>
           <div class="c-item"><svg class="ico"><use href="#i-user"/></svg><div><span class="label">Inhaber</span><strong>Erkan Toprak</strong></div></div>
           <div class="c-item"><svg class="ico"><use href="#i-globe"/></svg><div><span class="label">Sprachen</span><strong>Deutsch, Türkisch, Englisch, Russisch, Griechisch, Afghanisch</strong></div></div>
@@ -760,7 +802,7 @@
         <a class="brand" href="#top" aria-label="Intercars – Startseite"><img src="assets/logo.png" alt="Intercars" width="1174" height="234"><small>Erkan Toprak Kfz-Handel</small></a>
         <p style="color:var(--muted);margin-top:var(--s3);max-width:320px">Kfz-Werkstatt und Autohandel im Interpark Kösching.</p>
       </div>
-      <div><h4>Kontakt</h4><a class="u-link" href="tel:+4984569672168">08456 9672168</a><a class="u-link" href="mailto:intercars@gmx.net">intercars@gmx.net</a></div>
+      <div><h4>Kontakt</h4><a class="u-link" href="tel:+4984569672168">08456 9672168</a><a class="u-link" href="https://wa.me/4917663725510" target="_blank" rel="noopener">WhatsApp: +49 176 63725510</a><a class="u-link" href="mailto:intercars@gmx.net">intercars@gmx.net</a></div>
       <div><h4>Adresse</h4><p>Zeppelinstraße 2</p><p>85092 Kösching</p></div>
       <div><h4>Rechtliches</h4><a class="u-link" href="impressum.html">Impressum</a><a class="u-link" href="datenschutz.html">Datenschutz</a></div>
     </div>
@@ -809,8 +851,8 @@
      k:['anhanger','anhangerkupplung','kupplung anhanger','ahk','anhangevorrichtung']},
     {n:'Karosserie', d:'Karosseriearbeiten an Ihrem Fahrzeug.', t:'Reparatur',
      k:['karosserie','delle','beule','blech','rost','unfall']},
-    {n:'Wohnmobile & Nutzfahrzeuge', d:'Auch große Fahrzeuge: Wohnmobile, Nutzfahrzeuge und Transporter mit langem Radstand.', t:'Sonstiges',
-     k:['wohnmobil','wohnmobile','womo','reisemobil','camper','wohnwagen','nutzfahrzeug','nutzfahrzeuge','transporter','sprinter','crafter','transit','ducato','bus','kastenwagen','lieferwagen','langer radstand','radstand','gross','firmenwagen','gewerbe']},
+    {n:'Wohnmobile & Nutzfahrzeuge', d:'Auch große Fahrzeuge bis 3,5 Tonnen: Wohnmobile, Nutzfahrzeuge und lange Transporter.', t:'Wohnmobil / Nutzfahrzeug',
+     k:['tonnen','3 5','35t','lang','lange','wohnmobil','wohnmobile','womo','reisemobil','camper','wohnwagen','nutzfahrzeug','nutzfahrzeuge','transporter','sprinter','crafter','transit','ducato','bus','kastenwagen','lieferwagen','langer radstand','radstand','gross','firmenwagen','gewerbe']},
     {n:'Fahrzeug kaufen', d:'Sagen Sie uns, was Sie suchen – wir zeigen Ihnen, was auf dem Hof steht.', t:'Fahrzeugkauf',
      k:['kaufen','kauf','gebrauchtwagen','auto kaufen','fahrzeug kaufen','bestand','angebot']},
     {n:'Fahrzeug verkaufen', d:'Wir kaufen Ihr Fahrzeug an – kommen Sie vorbei oder schicken Sie uns die Daten.', t:'Fahrzeugverkauf',
@@ -945,7 +987,7 @@
     if (r) r.checked = true;
   }));
 
-  // Anfrage → E-Mail
+  // Anfrage → E-Mail oder WhatsApp (je nach Knopf)
   document.getElementById('anfrage').addEventListener('submit', e => {
     e.preventDefault();
     const f = e.target;
@@ -953,6 +995,11 @@
     const v = n => f.elements[n].value.trim();
     const topic = f.querySelector('input[name="topic"]:checked').value;
     const body = `Anliegen: ${topic}\nName: ${v('name')}\nTelefon: ${v('tel')}\nFahrzeug: ${v('car') || '–'}\n\n${v('msg')}`;
+    if (e.submitter && e.submitter.value === 'wa') {
+      const text = `Anfrage über die Website\n${body.trim()}`;
+      window.open(`https://wa.me/4917663725510?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      return;
+    }
     location.href = `mailto:intercars@gmx.net?subject=${encodeURIComponent('Anfrage über die Website: ' + topic)}&body=${encodeURIComponent(body)}`;
   });
 </script>
