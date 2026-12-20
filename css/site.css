@@ -197,3 +197,24 @@ a[href^="tel:"],.nowrap{white-space:nowrap}
   .site-header .wrap{padding:0 var(--s2)}
   .site-header .brand small{display:none}
 }
+
+/* ---------- Unterseiten (Leistungen) ---------- */
+.sub .crumbs{font-size:14px;color:var(--muted);margin-bottom:var(--s3)}
+.sub .crumbs a{color:var(--muted);text-decoration:underline}
+.sub h1{margin-bottom:var(--s3)}
+.sub-lead{font-size:19px;color:#e6e1d9!important;max-width:680px}
+.sub-cta{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s4) 0 var(--s2)}
+.sub-list{list-style:none;padding:0!important;display:grid;gap:10px}
+.sub-list li{border-left:2px solid var(--accent);padding:4px 0 4px 14px;margin:0!important}
+.faq{border-top:1px solid var(--line);padding:var(--s2) 0}
+.faq:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;color:var(--text)}
+.faq p{margin:var(--s2) 0 0}
+.sub-box{border:1px solid var(--line);border-left:3px solid var(--accent);padding:var(--s4);margin-top:var(--s5)}
+.sub-box h2{margin-top:0!important}
+.sub-more{margin-top:var(--s4);line-height:2.2}
+.sub-more .u-link{color:var(--text)}
+.sub-nav{display:flex!important}
+@media(max-width:1180px){.sub-nav{display:none!important}.site-header .header-cta{margin-left:auto}}
+.dsh-more{margin-left:var(--s2);color:var(--text)}
+

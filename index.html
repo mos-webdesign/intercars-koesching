@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://intercars-koesching.de/assets/aussen-1600.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/BigShouldersDisplay-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261220c">
+<link rel="stylesheet" href="css/site.css?v=20261220d">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -617,7 +617,7 @@
       <div>
         <p>Nach der Wartung tragen wir den Service direkt ins digitale Serviceheft Ihres Fahrzeugs ein – so ist Ihr Service jederzeit nachweisbar. Insbesondere für:</p>
         <ul class="dsh-brands"><li>Audi</li><li>VW</li><li>Seat</li><li>Skoda</li><li>BMW</li><li>Mercedes-Benz</li><li>Ford</li></ul>
-        <a class="btn btn-ghost" href="#termin" data-service="Service & Wartung">Service anfragen <svg class="ico arrow"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#termin" data-service="Service & Wartung">Service anfragen <svg class="ico arrow"><use href="#i-arrow"/></svg></a> <a class="u-link dsh-more" href="digitales-serviceheft.html">Mehr zum digitalen Serviceheft</a>
       </div>
     </div>
     <div class="vtypes reveal">
@@ -634,7 +634,7 @@
       </div>
       <ul class="more-list reveal">
         <li class="hov"><a href="#termin" data-service="TÜV / Hauptuntersuchung"><span class="n">01</span>TÜV / HU<svg class="ico hov-ico"><use href="#i-arrow"/></svg></a></li>
-        <li class="hov"><a href="#serviceheft"><span class="n">02</span>Digitales Serviceheft<svg class="ico hov-ico"><use href="#i-arrow"/></svg></a></li>
+        <li class="hov"><a href="digitales-serviceheft.html"><span class="n">02</span>Digitales Serviceheft<svg class="ico hov-ico"><use href="#i-arrow"/></svg></a></li>
         <li class="hov"><a href="#termin" data-service="Abgasanlage"><span class="n">03</span>Abgasanlage<svg class="ico hov-ico"><use href="#i-arrow"/></svg></a></li>
         <li class="hov"><a href="#termin" data-service="Anhängevorrichtung"><span class="n">04</span>Anhänger<svg class="ico hov-ico"><use href="#i-arrow"/></svg></a></li>
         <li class="hov"><a href="#termin" data-service="Anhängevorrichtung"><span class="n">05</span>Anhängevorrichtung<svg class="ico hov-ico"><use href="#i-arrow"/></svg></a></li>
@@ -803,7 +803,7 @@
         <p style="color:var(--muted);margin-top:var(--s3);max-width:320px">Kfz-Werkstatt und Autohandel im Interpark Kösching.</p>
       </div>
       <div><h4>Kontakt</h4><a class="u-link" href="tel:+4984569672168">08456 9672168</a><a class="u-link" href="https://wa.me/4917663725510" target="_blank" rel="noopener">WhatsApp: +49 176 63725510</a><a class="u-link" href="mailto:intercars@gmx.net">intercars@gmx.net</a></div>
-      <div><h4>Adresse</h4><p>Zeppelinstraße 2</p><p>85092 Kösching</p></div>
+      <div><h4>Adresse</h4><p>Zeppelinstraße 2</p><p>85092 Kösching</p><h4 style="margin-top:var(--s3)">Leistungen</h4><a class="u-link" href="reifenwechsel-koesching.html">Reifenwechsel Kösching</a><a class="u-link" href="tuev-hu-koesching.html">TÜV / HU Kösching</a><a class="u-link" href="wohnmobil-werkstatt.html">Wohnmobil-Werkstatt</a><a class="u-link" href="digitales-serviceheft.html">Digitales Serviceheft</a></div>
       <div><h4>Rechtliches</h4><a class="u-link" href="impressum.html">Impressum</a><a class="u-link" href="datenschutz.html">Datenschutz</a></div>
     </div>
     <div class="foot-word" aria-hidden="true">INTERCARS</div>
@@ -980,6 +980,10 @@
     cloud.querySelectorAll('span').forEach(sp => { const h = q && norm(sp.textContent).includes(q); sp.classList.toggle('hit', h); if (h) hits++; });
     bMsg.textContent = !q ? '' : hits ? `Ja – ${hits === 1 ? 'diese Marke betreuen' : 'diese Marken betreuen'} wir.` : 'Nicht in der Liste? Fragen Sie uns einfach – telefonisch unter 08456 9672168.';
   });
+
+  // Thema aus Unterseiten-Link vorauswählen (index.html?thema=...#termin)
+  const qTopic = new URLSearchParams(location.search).get('thema');
+  if (qTopic) { const r = [...document.querySelectorAll('#anfrage input[name="topic"]')].find(x => x.value === qTopic); if (r) r.checked = true; }
 
   // Autohandel-Links wählen passendes Thema vor
   document.querySelectorAll('[data-topic]').forEach(a => a.addEventListener('click', () => {
